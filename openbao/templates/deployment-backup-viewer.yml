@@ -13,11 +13,11 @@ spec:
       labels:
         app: {{ .Values.app_name }}-backup-viewer
     spec:
+      terminationGracePeriodSeconds: 5
       containers:
         - name: viewer
           image: busybox:stable
-          # Keep the pod running, and stop on SIGTERM
-          command: ["/bin/sh", "-c", "trap 'exit 0' TERM; sleep 3600 & wait"]
+          command: ["sleep", "infinity"]
           resources:
             requests:
               memory: "{{ .Values.viewer_memory_request }}"
