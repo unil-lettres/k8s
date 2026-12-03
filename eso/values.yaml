@@ -16,3 +16,10 @@ openbao:
 external-secrets:
   fullnameOverride: external-secrets
   installCRDs: true
+  resources:
+    requests:
+      cpu: 25m
+      memory: 128Mi
+    limits:
+      cpu: 100m
+      memory: 256Mi
