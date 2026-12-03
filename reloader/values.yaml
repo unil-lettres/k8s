@@ -1,0 +1,16 @@
+reloader:
+  fullnameOverride: reloader
+  reloader:
+    # Watch every namespace, annotations are still required on the workloads to opt in
+    watchGlobally: true
+    # The "annotations" strategy writes the hash into a pod template annotation.
+    # It avoids environment var drift that Argo CD could report as out of sync.
+    reloadStrategy: annotations
+    deployment:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 128Mi
+        limits:
+          cpu: 150m
+          memory: 512Mi
