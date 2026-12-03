@@ -91,6 +91,13 @@ openbao:
       - name: unseal-key
         mountPath: /openbao/unseal-key
         readOnly: true
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
     dataStorage:
       enabled: true
       size: 10Gi
