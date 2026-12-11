@@ -15,8 +15,6 @@ victoria-logs-single:
 vmui:
   auth:
     enabled: true
-    username: admin
-    password: admin
 victoria-logs-collector:
   remoteWrite:
     - url: http://logging-victoria-logs-single-server:9428
